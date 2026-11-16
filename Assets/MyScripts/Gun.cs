@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.XR;
 public class Gun : MonoBehaviour
 {
     public GameObject bulletPrefab;
@@ -15,6 +16,6 @@ public class Gun : MonoBehaviour
     {
         GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
         Rigidbody rb = bullet.GetComponent<Rigidbody>();
-        rb.linearvelocity = firePoint.forward * bulletSpeed;
+        rb.linearVelocity = firePoint.forward * bulletSpeed;
     }
 }
