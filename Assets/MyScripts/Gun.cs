@@ -1,21 +1,65 @@
 using UnityEngine;
-using UnityEngine.XR;
-public class Gun : MonoBehaviour
+using UnityEngine.InputSystem;
+
+public class VRButtonChecker : MonoBehaviour
 {
-    public GameObject bulletPrefab;
-    public Transform firePoint;
-    public float bulletSpeed = 20f;
-    void Update()
+    [Header("Assign Action in Inspector")]
+    [Tooltip("Reference an Input Action from your XRI Default Input Actions asset")]
+    public InputActionProperty primaryButtonAction;
+
+    private void OnEnable()
     {
-        if (XRInput.GetDown(XRInput.Button.PrimaryIndexTrigger)) // VR Trigger Button
+        // Always ensure the action is enabled when the object becomes active
+        if (primaryButtonAction.action != null)
         {
-            Shoot();
+            primaryButtonAction.action.Enable();
+            primaryButtonAction.action.performed += OnButtonPressed;
+            primaryButtonAction.action.canceled += OnButtonReleased;
         }
     }
-    void Shoot()
+
+    private void OnDisable()
     {
-        GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
-        Rigidbody rb = bullet.GetComponent<Rigidbody>();
-        rb.linearVelocity = firePoint.forward * bulletSpeed;
+        // Unsubscribe to prevent memory leaks
+        if (primaryButtonAction.action != null)
+        {
+            primaryButtonAction.action.performed -= OnButtonPressed;
+            primaryButtonAction.action.canceled -= OnButtonReleased;
+        }
+    }
+
+    // Option 1: Event-driven (Recommended for single presses)
+    private void OnButtonPressed(InputAction.CallbackContext context)
+    {
+        Debug.Log("Button was pressed!");
+    }
+
+    private void OnButtonReleased(InputAction.CallbackContext context)
+    {
+        Debug.Log("Button was released!");
+    }
+
+    // Option 2: Polling in Update (Best for continuous checks or frame-specific states)
+    private void Update()
+    {
+        if (primaryButtonAction.action == null) return;
+
+        // True only on the exact frame the button was pushed down
+        if (primaryButtonAction.action.WasPressedThisFrame())
+        {
+            Debug.Log("Pressed this frame!");
+        }
+
+        // True every frame while the button is held down
+        if (primaryButtonAction.action.IsPressed())
+        {
+            // Example: Continuous firing or charging
+        }
+
+        // True only on the exact frame the button was let go
+        if (primaryButtonAction.action.WasReleasedThisFrame())
+        {
+            Debug.Log("Released this frame!");
+        }
     }
 }
