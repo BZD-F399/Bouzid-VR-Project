@@ -62,4 +62,16 @@ public class VRButtonChecker : MonoBehaviour
             Debug.Log("Released this frame!");
         }
     }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        Rigidbody rb = collision.collider.GetComponent<Rigidbody>();
+
+        if (rb != null)
+        {
+            rb.AddForceAtPosition(transform.forward * 300f, collision.contacts[0].point, ForceMode.Impulse);
+        }
+
+        Destroy(gameObject);
+    }
 }
