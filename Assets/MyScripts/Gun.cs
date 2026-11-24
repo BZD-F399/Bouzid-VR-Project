@@ -5,20 +5,15 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable))]
 public class VRGun : MonoBehaviour
 {
-    [Header("Gun Setup")]
     public Transform muzzle;
     public GameObject bulletPrefab;
     public float bulletSpeed = 35f;
     public float fireRate = 0.25f;
 
-    [Header("Ammunition")]
     public int magazineSize = 12;
     public float reloadTime = 1.2f;
 
-    [Header("Input Actions")]
-    [Tooltip("Bind this to the right controller trigger, for example.")]
     public InputActionReference fireAction;
-    [Tooltip("Bind this to a controller button used for reloading.")]
     public InputActionReference reloadAction;
 
     private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable grabInteractable;
@@ -26,6 +21,8 @@ public class VRGun : MonoBehaviour
     private float nextFireTime;
     private bool isReloading;
 
+    private AudioSource audioSource;
+    
     private void Awake()
     {
         grabInteractable = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
@@ -53,6 +50,10 @@ public class VRGun : MonoBehaviour
     private void Start()
     {
         UpdateAmmoUI();
+
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+            Debug.LogError("No AudioSource found on this gun.");
     }
 
     private void OnFire(InputAction.CallbackContext context)
@@ -124,5 +125,12 @@ public class VRGun : MonoBehaviour
     {
         if (RangeGameManager.Instance != null)
             RangeGameManager.Instance.SetAmmo(currentAmmo, magazineSize);
+    }
+
+    void Update()
+    {
+
+        audioSource.PlayOneShot(audioSource.clip); // Plays once, no loop
+
     }
 }
