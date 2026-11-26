@@ -72,6 +72,7 @@ public class VRGun : MonoBehaviour
 
     private void Fire()
     {
+        Debug.Log("Attempting to fire");
         if (isReloading || currentAmmo <= 0)
             return;
 

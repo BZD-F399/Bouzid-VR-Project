@@ -41,8 +41,8 @@
                 },
                 {
                     "name": "",
-                    "id": "44774c7e-8bcc-431a-8f48-5fe3561d90a0",
-                    "path": "<XRController>{RightHand}/primaryButton",
+                    "id": "08f95a7d-5ccf-4d12-8bd5-512716381040",
+                    "path": "<XRController>{RightHand}/joystickClicked",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

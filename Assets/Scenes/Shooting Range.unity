@@ -2954,6 +2954,11 @@ RectTransform:
   m_AnchoredPosition: {x: 164, y: -189}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!20 &1169257200 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 7917674758326848207, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+  m_PrefabInstance: {fileID: 1373153106}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &1237218424
 Mesh:
   m_ObjectHideFlags: 0
@@ -3486,7 +3491,7 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1264484429}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
@@ -4731,7 +4736,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 021311454c5159b4899bfff3cd78812b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangeGameManager
-  roundLength: 120
+  roundLength: 60
   scoreText: {fileID: 1072540772}
   timerText: {fileID: 596170682}
   accuracyText: {fileID: 1982190708}
@@ -6406,8 +6411,8 @@ Canvas:
   m_GameObject: {fileID: 2046990559}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
+  m_RenderMode: 1
+  m_Camera: {fileID: 1169257200}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
