@@ -41,6 +41,17 @@
                 },
                 {
                     "name": "",
+                    "id": "e8e81831-695f-424d-9207-0cb546b6635b",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Fire",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "08f95a7d-5ccf-4d12-8bd5-512716381040",
                     "path": "<XRController>{RightHand}/joystickClicked",
                     "interactions": "",

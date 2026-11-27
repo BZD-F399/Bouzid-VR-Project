@@ -74,18 +74,27 @@ public class VRGun : MonoBehaviour
     {
         Debug.Log("Attempting to fire");
         if (isReloading || currentAmmo <= 0)
+        {
+            Debug.Log("---- ");
             return;
+        }
 
         if (RangeGameManager.Instance == null ||
             !RangeGameManager.Instance.IsRoundActive)
+        {
+            Debug.Log("xxx");
             return;
+        }
 
-        if (Time.time < nextFireTime)
+        if (Time.time < nextFireTime) {
+            Debug.Log("aaa");
             return;
+        }
+
 
         if (muzzle == null || bulletPrefab == null)
         {
-            Debug.LogWarning("Assign the Muzzle and Bullet Prefab on the VR Gun.");
+            Debug.Log("Assign the Muzzle and Bullet Prefab on the VR Gun.");
             return;
         }
 
@@ -94,11 +103,14 @@ public class VRGun : MonoBehaviour
 
         GameObject bulletObject = Instantiate(
             bulletPrefab, muzzle.position, muzzle.rotation);
+        Debug.Log("Spawned!");
 
         ProjectileBullet bullet = bulletObject.GetComponent<ProjectileBullet>();
 
         if (bullet != null)
             bullet.Launch(muzzle.forward, bulletSpeed);
+
+        Debug.Log("Launched");
 
         RangeGameManager.Instance.RegisterShot();
         UpdateAmmoUI();

@@ -26,6 +26,8 @@ public class ProjectileBullet : MonoBehaviour
         if (hasCollided)
             return;
 
+        Debug.Log(collision.gameObject.name + " Bullt hit this object");
+
         hasCollided = true;
 
         ContactPoint contact = collision.GetContact(0);
